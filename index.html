@@ -23,7 +23,9 @@
   --body: "Instrument Sans", "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+/* Each screen locks in place until the next scroll */
+.cover, .scene, .us { scroll-snap-align: start; scroll-snap-stop: always; }
 body { font: 500 1.125rem/1.55 var(--body); color: var(--ink); background: var(--pink); overflow-x: hidden; }
 h1, h2, .hour { font-family: var(--display); font-weight: 400; line-height: 1.02; text-wrap: balance; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
@@ -31,8 +33,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 svg { display: block; width: 100%; height: auto; }
 
 /* Cover: the envelope */
-.cover { min-height: 100svh; display: grid; justify-items: center; align-content: center; padding: 1.5rem 1rem; overflow: hidden; }
-.stage { --w: min(86vw, 25rem, 54svh); position: relative; width: var(--w); height: calc(var(--w) * 1.72); }
+.cover { min-height: 100dvh; display: grid; justify-items: center; align-content: center; padding: 1.5rem 1rem; overflow: hidden; }
+.stage { --w: min(86vw, 25rem, (100dvh - 8.5rem) / 1.72); position: relative; width: var(--w); height: calc(var(--w) * 1.72); }
 .teaser { position: absolute; inset: 0 0 auto; height: 58%; display: grid; place-content: center; text-align: center; font: 400 clamp(2.3rem, 10vw, 3.4rem)/1.05 var(--display); transition: opacity .3s; }
 .envelope { position: absolute; inset: auto 0 0; height: calc(var(--w) * .66); padding: 0; perspective: 1000px; }
 .back { position: absolute; inset: 0; background: #96191f; border-radius: 10px; }
@@ -60,17 +62,20 @@ svg { display: block; width: 100%; height: auto; }
 .card .photo img { object-position: 50% 76%; }
 
 /* Scenes: from dusk to late night */
-.scene { min-height: 100svh; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 2rem clamp(2rem, 6vw, 6rem); padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 7vw, 7rem); }
+.scene { height: 100dvh; min-height: 34rem; display: grid; grid-template: minmax(0, 1fr) auto / 1fr 1.1fr; align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 5dvh, 3.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.25rem, 4dvh, 2.5rem); background: var(--bg); }
 .scene > * { min-width: 0; }
 .hour { display: block; font-size: clamp(5rem, 13vw, 11rem); line-height: .9; margin-bottom: .22em; }
 .scene h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
 .scene p { max-width: 34ch; margin-top: 1rem; font-size: clamp(1.125rem, 1.6vw, 1.35rem); }
-.art { width: 100%; max-width: 40rem; justify-self: center; }
-.paint { background: var(--yellow); }
-.sushi { background: var(--coral); }
-.reverse { background: var(--plum); color: #ffe3ee; }
-.midnight { background: var(--night); color: #fff3cf; }
-.game { background: var(--green); color: #e2f7d3; }
+.art { width: 100%; height: 100%; min-height: 0; max-width: 40rem; max-height: 38rem; justify-self: center; }
+.following { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.4rem; border: 2px solid; border-radius: 99px; color: inherit; font-weight: 600; text-decoration: none; transition: background .2s; }
+.following:hover { background: rgb(255 255 255 / .18); }
+.following svg { width: 1rem; }
+.paint { --bg: var(--yellow); }
+.sushi { --bg: var(--coral); }
+.reverse { --bg: var(--plum); color: #ffe3ee; }
+.midnight { --bg: var(--night); color: #fff3cf; }
+.game { --bg: var(--green); color: #e2f7d3; }
 .reverse button { margin-top: 1.5rem; padding: .75rem 1.3rem; min-width: 15rem; border-radius: 99px; background: var(--yellow); color: var(--ink); font-weight: 600; }
 .countdown { font-weight: 600; color: var(--yellow); font-variant-numeric: tabular-nums; }
 .reel { transform-box: fill-box; transform-origin: center; animation: rewind 5s linear infinite; }
@@ -97,7 +102,10 @@ svg { display: block; width: 100%; height: auto; }
 .bit { position: fixed; z-index: 9; width: 12px; height: 18px; pointer-events: none; }
 
 @media (max-width: 800px) {
-  .scene { grid-template-columns: 1fr; align-content: center; }
+  .scene { grid-template: auto minmax(0, 1fr) auto / 1fr; gap: 1.1rem; }
+  .hour { font-size: clamp(3.6rem, min(21vw, 12dvh), 6.5rem); }
+  .scene p { margin-top: .6rem; }
+  .reverse button { margin-top: .9rem; }
   .art { max-width: 27rem; }
   .prints { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; max-width: 34rem; }
   .row { display: contents; }
@@ -158,9 +166,10 @@ svg { display: block; width: 100%; height: auto; }
       <g fill="#4f7d2b"><circle cx="410" cy="448" r="16"/><circle cx="443" cy="460" r="16"/><circle cx="406" cy="480" r="16"/></g><g fill="#d42f35"><circle cx="414" cy="445" r="5"/><circle cx="447" cy="457" r="5"/><circle cx="410" cy="477" r="5"/></g>
       <g fill="#ffe3a0"><rect x="466" y="450" width="42" height="13" rx="6" transform="rotate(-24 487 456)"/><rect x="462" y="475" width="42" height="13" rx="6" transform="rotate(14 483 481)"/></g>
     </svg>
+    <a class="following" href="#sushi">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
 
-  <section class="scene sushi">
+  <section class="scene sushi" id="sushi">
     <div>
       <time class="hour" datetime="21:30">21:30</time>
       <h2>Batalla de sushi</h2>
@@ -191,9 +200,10 @@ svg { display: block; width: 100%; height: auto; }
       <path d="M392 306L426 340M426 306L392 340" stroke="#d42f35" stroke-width="11" stroke-linecap="round"/>
       <g transform="translate(418 210) rotate(12)"><path d="M-34 8L70 -190" stroke="#65285f" stroke-width="13" stroke-linecap="round"/><circle cx="0" cy="0" r="29" fill="#0f4a40"/><circle cx="0" cy="0" r="22" fill="#fff8fb"/><circle cx="0" cy="0" r="10" fill="#f8bd38"/><path d="M33 14L112 -178" stroke="#f8bd38" stroke-width="13" stroke-linecap="round"/></g>
     </svg>
+    <a class="following" href="#audio">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
 
-  <section class="scene reverse">
+  <section class="scene reverse" id="audio">
     <div>
       <time class="hour" datetime="23:00">23:00</time>
       <h2>Audio en reversa, postre y tragos</h2>
@@ -222,9 +232,10 @@ svg { display: block; width: 100%; height: auto; }
         <circle cx="425" cy="268" r="37" fill="#f8bd38"/><circle cx="425" cy="268" r="28" fill="#fff0c4"/><path d="M425 242V294M399 268H451M407 250L443 286M443 250L407 286" stroke="#f8bd38" stroke-width="5"/>
       </g>
     </svg>
+    <a class="following" href="#brindis">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
 
-  <section class="scene midnight">
+  <section class="scene midnight" id="brindis">
     <div>
       <time class="hour" datetime="00:00">00:00</time>
       <h2>Brindis y la carta de 2026</h2>
@@ -244,9 +255,10 @@ svg { display: block; width: 100%; height: auto; }
         <text x="390" y="567" text-anchor="end" font-family="Caprasimo, Georgia, serif" font-size="24" fill="#2b1030">2026</text>
       </g>
     </svg>
+    <a class="following" href="#halo">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
 
-  <section class="scene game">
+  <section class="scene game" id="halo">
     <div>
       <time class="hour" datetime="00:45">00:45</time>
       <h2>Halo en la Xbox</h2>
@@ -269,10 +281,11 @@ svg { display: block; width: 100%; height: auto; }
       </g>
       </g>
     </svg>
+    <a class="following" href="#nosotros">La mejor parte<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
 </main>
 
-<section class="us">
+<section class="us" id="nosotros">
   <h2>Y la mejor parte: nosotros y los michis</h2>
   <div class="prints">
     <div class="row">
@@ -316,6 +329,28 @@ $('envelope').addEventListener('click', () => {
   $('teaser').setAttribute('aria-hidden', 'true');
   holder.inert = false;
 });
+
+// Mouse wheel: one gesture moves exactly one screen. Touch uses CSS scroll snap.
+const screens = [...document.querySelectorAll('.cover, .scene, .us')];
+let lockedUntil = 0, lastWheel = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey || !e.deltaY) return;
+  const now = performance.now();
+  // Trackpads keep sending events after the gesture ends; ignore that tail
+  const tail = now - lastWheel < 80 && now < lockedUntil + 600;
+  lastWheel = now;
+  if (now < lockedUntil || tail) return e.preventDefault();
+  const i = screens.findLastIndex(el => el.getBoundingClientRect().top <= 4);
+  const box = screens[i].getBoundingClientRect();
+  const down = e.deltaY > 0;
+  // Inside a screen taller than the window, scroll normally
+  if (down ? box.bottom > innerHeight + 4 : box.top < -4) return;
+  const target = screens[i + (down ? 1 : -1)];
+  if (!target) return;
+  e.preventDefault();
+  lockedUntil = now + 800;
+  target.scrollIntoView();
+}, { passive: false });
 
 // Reversed phrase
 $('flip').addEventListener('click', e => {
