@@ -62,7 +62,7 @@ svg { display: block; width: 100%; height: auto; }
 .card .photo img { object-position: 50% 76%; }
 
 /* Scenes: from dusk to late night */
-.scene { height: 100dvh; min-height: 34rem; display: grid; grid-template: minmax(0, 1fr) auto / 1fr 1.1fr; align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 5dvh, 3.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.25rem, 4dvh, 2.5rem); background: var(--bg); }
+.scene { position: relative; overflow: clip; height: 100dvh; min-height: 34rem; display: grid; grid-template: minmax(0, 1fr) auto / 1fr 1.1fr; align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 5dvh, 3.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.25rem, 4dvh, 2.5rem); background: var(--bg); }
 .scene > * { min-width: 0; }
 .hour { display: block; font-size: clamp(5rem, 13vw, 11rem); line-height: .9; margin-bottom: .22em; }
 .scene h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); }
@@ -80,6 +80,43 @@ svg { display: block; width: 100%; height: auto; }
 .countdown { font-weight: 600; color: var(--yellow); font-variant-numeric: tabular-nums; }
 .reel { transform-box: fill-box; transform-origin: center; animation: rewind 5s linear infinite; }
 @keyframes rewind { to { transform: rotate(-360deg); } }
+
+/* Cats */
+.eyes, .ear, .tail, .legs, .head, .steal, .pop, .breathe { transform-box: fill-box; }
+.eyes { transform-origin: center; animation: blink 4.5s infinite; }
+.gris .eyes { animation-duration: 6s; animation-delay: -2s; }
+.naranja .eyes { animation-duration: 2.7s; }
+.tail { transform-origin: 0 100%; animation: sway 2.4s ease-in-out infinite alternate; }
+.siamesa .tail { animation: flick 3.2s ease-in-out infinite; }
+.naranja .tail { animation-duration: .45s; }
+.loaf .tail { transform-origin: 50% 0; }
+.ear { transform-origin: 50% 100%; animation: twitch 5s infinite; }
+.breathe { transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite alternate; }
+.head { transform-origin: 50% 80%; }
+.naranja .head { animation: crazy 3.4s infinite; }
+.steal { animation: steal 4s ease-in-out infinite; }
+.pop { animation: pop 5s infinite; }
+.legs { transform-origin: 50% 0; animation: run .16s linear infinite alternate; }
+.legs + .legs { animation-direction: alternate-reverse; }
+@keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+@keyframes flick { 0%, 55%, 100% { transform: none; } 62% { transform: rotate(22deg); } 70% { transform: rotate(-8deg); } 78% { transform: rotate(18deg); } }
+@keyframes twitch { 0%, 90%, 100% { transform: none; } 93%, 97% { transform: rotate(-9deg); } 95% { transform: rotate(6deg); } }
+@keyframes breathe { to { transform: scale(1.03, 1.025); } }
+@keyframes crazy { 0%, 40%, 100% { transform: none; } 46%, 60% { transform: rotate(24deg); } 66%, 86% { transform: rotate(-22deg); } }
+@keyframes steal { 0%, 45%, 100% { transform: translate(-22px, -14px); } 60%, 72% { transform: translate(6px, 6px); } 66% { transform: none; } }
+@keyframes pop { 0%, 12%, 88%, 100% { transform: translateY(110px); } 18%, 50% { transform: none; } 54% { transform: translateY(45px); } 58%, 82% { transform: translateY(-3px); } }
+@keyframes run { from { transform: rotate(38deg); } to { transform: rotate(-38deg); } }
+.cover-cat { position: absolute; z-index: 6; width: 34%; left: 60%; bottom: calc(var(--w) * .655); pointer-events: none; }
+.open .cover-cat { animation: leap 1s ease-in forwards; }
+@keyframes leap { 25% { transform: translate(12%, -45%) rotate(10deg); } 100% { transform: translate(60%, 110vh) rotate(70deg); visibility: hidden; } }
+.runner { position: absolute; z-index: 1; left: 0; bottom: 0; width: clamp(7rem, 16vw, 11rem); pointer-events: none; }
+.trio { max-width: 27rem; margin: 0 auto -.35rem; overflow: visible; }
+.trio.happy [data-cat] .hop { animation: hop .45s ease-out 4 alternate; }
+.trio.happy [data-cat="gris"] .hop { animation-delay: .12s; }
+.trio.angry [data-cat="siamesa"] .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: glare 1.8s ease-in-out; }
+@keyframes hop { to { transform: translateY(-38px); } }
+@keyframes glare { 20%, 80% { transform: scale(1.4); } }
 
 /* Us */
 .us { padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 6vw, 6rem); text-align: center; }
@@ -116,6 +153,7 @@ svg { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .open .cover-cat { visibility: hidden; }
 }
 </style>
 </head>
@@ -124,6 +162,7 @@ svg { display: block; width: 100%; height: auto; }
 <header class="cover" id="cover">
   <div class="stage">
     <div class="teaser" id="teaser">Hay un plan<br>para el 31</div>
+    <svg class="cover-cat" viewBox="-75 -65 180 206" aria-hidden="true"><g data-cat="siamesa" data-pose="sit"></g></svg>
     <button class="envelope" id="envelope" aria-label="Abrir la invitación" aria-expanded="false">
       <span class="back"></span>
       <span class="flap"><svg viewBox="0 0 400 164" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0H394Q402 4 394 12L216 157Q200 170 184 157L6 12Q-2 4 6 0Z" fill="#e8474b"/></svg></span>
@@ -149,7 +188,7 @@ svg { display: block; width: 100%; height: auto; }
       <h2>Pintar y picada</h2>
       <p>Arrancamos con marcadores en una mano y queso en la otra. No hace falta saber dibujar.</p>
     </div>
-    <svg class="art" viewBox="0 0 600 560" role="img" aria-label="Un dibujo a medio pintar con marcadores, con una tabla de picada">
+    <svg class="art" viewBox="0 0 600 560" role="img" aria-label="Un dibujo a medio pintar con marcadores, con una tabla de picada y un michi gris robando queso">
       <g stroke="#7a3b1d" stroke-width="16" stroke-linecap="round"><path d="M300 20V90M205 340L140 535M395 340L460 535M300 350V500"/></g>
       <rect x="125" y="60" width="350" height="285" rx="4" fill="#fff8fb"/>
       <path d="M145 80H455V215C400 190 350 235 290 212S190 190 145 222Z" fill="#f7a3bb"/>
@@ -159,8 +198,10 @@ svg { display: block; width: 100%; height: auto; }
       <rect x="110" y="338" width="380" height="20" rx="4" fill="#9a4f28"/>
       <g transform="rotate(38 430 270)"><rect x="412" y="105" width="36" height="150" rx="8" fill="#0f4a40"/><rect x="412" y="135" width="36" height="75" fill="#fff8fb"/><rect x="412" y="150" width="36" height="12" fill="#9cc653"/><path d="M416 255H444L438 285H422Z" fill="#2b1030"/><path d="M424 285H436V304L424 314Z" fill="#0f4a40"/></g>
       <g><rect x="190" y="322" width="72" height="17" rx="5" fill="#d42f35"/><rect x="208" y="322" width="26" height="17" fill="#fff8fb"/><rect x="262" y="325" width="26" height="11" rx="4" fill="#96191f"/><rect x="302" y="322" width="62" height="17" rx="5" fill="#182170"/><rect x="316" y="322" width="24" height="17" fill="#fff8fb"/><rect x="364" y="325" width="24" height="11" rx="4" fill="#2b1030"/></g>
+      <g data-cat="gris" data-pose="sit" transform="translate(78 352)"></g>
       <ellipse cx="300" cy="478" rx="250" ry="58" fill="#7a3b1d"/><ellipse cx="300" cy="466" rx="250" ry="58" fill="#b9653a"/>
       <path d="M95 455L190 425 205 470 110 490Z" fill="#fff0b3"/><path d="M95 455L110 490V506L95 472Z M110 490L205 470V486L110 506Z" fill="#f4d160"/><circle cx="145" cy="462" r="7" fill="#f4d160"/><circle cx="174" cy="450" r="5" fill="#f4d160"/>
+      <path class="steal" d="M88 408Q108 412 128 438" stroke="#6f7480" stroke-width="25" stroke-linecap="round" fill="none"/>
       <g fill="#a8232c"><ellipse cx="260" cy="455" rx="30" ry="18"/><ellipse cx="294" cy="468" rx="30" ry="18" fill="#c23a40"/><ellipse cx="328" cy="481" rx="30" ry="18"/></g>
       <g fill="#ffc9cf"><circle cx="252" cy="452" r="4"/><circle cx="268" cy="459" r="3"/><circle cx="286" cy="465" r="4"/><circle cx="303" cy="472" r="3"/><circle cx="321" cy="479" r="4"/><circle cx="338" cy="485" r="3"/></g>
       <g fill="#4f7d2b"><circle cx="410" cy="448" r="16"/><circle cx="443" cy="460" r="16"/><circle cx="406" cy="480" r="16"/></g><g fill="#d42f35"><circle cx="414" cy="445" r="5"/><circle cx="447" cy="457" r="5"/><circle cx="410" cy="477" r="5"/></g>
@@ -175,7 +216,8 @@ svg { display: block; width: 100%; height: auto; }
       <h2>Batalla de sushi</h2>
       <p>La batalla naval de siempre, pero los barcos son piezas de sushi. Barco tocado, barco comido.</p>
     </div>
-    <svg class="art" viewBox="0 0 600 540" role="img" aria-label="Un tablero de batalla naval donde los barcos son piezas de sushi y unos palitos se llevan una">
+    <svg class="art" viewBox="0 -72 600 612" role="img" aria-label="Una michi siamesa enojada vigila un tablero de batalla naval donde los barcos son piezas de sushi y unos palitos se llevan una">
+      <g data-cat="siamesa" data-pose="peek" transform="translate(190 -2)"></g>
       <rect x="58" y="38" width="474" height="474" rx="22" fill="#182170"/>
       <rect x="112" y="92" width="396" height="396" fill="#a9d9e8"/>
       <path d="M112 92V488M112 92H508M178 92V488M112 158H508M244 92V488M112 224H508M310 92V488M112 290H508M376 92V488M112 356H508M442 92V488M112 422H508M508 92V488M112 488H508" stroke="#182170" stroke-width="4" stroke-linecap="square"/>
@@ -199,6 +241,7 @@ svg { display: block; width: 100%; height: auto; }
       <circle cx="277" cy="191" r="9" fill="#fff8fb"/>
       <path d="M392 306L426 340M426 306L392 340" stroke="#d42f35" stroke-width="11" stroke-linecap="round"/>
       <g transform="translate(418 210) rotate(12)"><path d="M-34 8L70 -190" stroke="#65285f" stroke-width="13" stroke-linecap="round"/><circle cx="0" cy="0" r="29" fill="#0f4a40"/><circle cx="0" cy="0" r="22" fill="#fff8fb"/><circle cx="0" cy="0" r="10" fill="#f8bd38"/><path d="M33 14L112 -178" stroke="#f8bd38" stroke-width="13" stroke-linecap="round"/></g>
+      <g data-cat="siamesa" data-pose="paws" transform="translate(190 -2)"></g>
     </svg>
     <a class="following" href="#audio">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -210,7 +253,8 @@ svg { display: block; width: 100%; height: auto; }
       <p>Uno graba una frase, la pasamos al revés y el otro tiene que imitarla. Con algo dulce y algo rico para tomar.</p>
       <button id="flip" aria-live="polite">oma et</button>
     </div>
-    <svg class="art" viewBox="0 0 600 520" role="img" aria-label="Un casete rebobinando entre una copa helada y un trago">
+    <svg class="art" viewBox="0 -25 600 545" role="img" aria-label="Una michi naranja asoma detrás de un casete rebobinando entre una copa helada y un trago">
+      <g class="pop"><g data-cat="naranja" data-pose="head" transform="translate(345 40)"></g></g>
       <g transform="rotate(-6 300 215)">
         <rect x="85" y="75" width="430" height="275" rx="24" fill="#f7a3bb"/><rect x="118" y="105" width="364" height="165" rx="12" fill="#fff8fb"/>
         <path d="M118 225H482V258Q482 270 470 270H130Q118 270 118 258Z" fill="#d42f35"/><path d="M118 205H482V225H118Z" fill="#f8bd38"/>
@@ -242,7 +286,7 @@ svg { display: block; width: 100%; height: auto; }
       <p>Chocamos las copas y leemos la carta de 2026, para despedir el año como corresponde.</p>
       <p class="countdown" id="countdown"></p>
     </div>
-    <svg class="art" viewBox="0 0 600 600" role="img" aria-label="Dos copas brindan bajo los fuegos artificiales, junto a una carta de 2026">
+    <svg class="art" viewBox="0 0 600 600" role="img" aria-label="Dos copas brindan bajo los fuegos artificiales, junto a una carta de 2026 y dos michis con gorro de fiesta">
       <g id="fireworks" stroke-linecap="round"></g>
       <g id="glass" transform="rotate(14 215 330)">
         <path d="M170 190H260L254 340Q250 378 215 382Q180 378 176 340Z" fill="#a9d9e8"/><path d="M173 245H258L254 340Q250 378 215 382Q180 378 176 340Z" fill="#f8bd38"/>
@@ -250,6 +294,8 @@ svg { display: block; width: 100%; height: auto; }
         <path d="M215 380V500M175 504H255" stroke="#a9d9e8" stroke-width="12" stroke-linecap="round"/>
       </g>
       <use href="#glass" transform="translate(600 0) scale(-1 1)"/>
+      <g data-cat="gris" data-pose="party" transform="translate(92 476) scale(.85)"></g>
+      <g data-cat="siamesa" data-pose="party" transform="translate(500 476) scale(.85)"></g>
       <g transform="rotate(-4 300 520)">
         <rect x="185" y="435" width="230" height="145" rx="8" fill="#f7a3bb"/><path d="M185 443L300 525 415 443Q413 435 405 435H195Q187 435 185 443Z" fill="#fff8fb"/><path d="M300 548C276 531 270 516 280 508Q291 501 300 514Q309 501 320 508C330 516 324 531 300 548Z" fill="#d42f35"/>
         <text x="390" y="567" text-anchor="end" font-family="Caprasimo, Georgia, serif" font-size="24" fill="#2b1030">2026</text>
@@ -264,10 +310,11 @@ svg { display: block; width: 100%; height: auto; }
       <h2>Halo en la Xbox</h2>
       <p>Primera partida del año. Sillón, manta y pantalla dividida hasta que nos gane el sueño.</p>
     </div>
-    <svg class="art" viewBox="0 0 600 635" role="img" aria-label="Un televisor con dos escenas de Halo en pantalla dividida y dos controles">
+    <svg class="art" viewBox="0 -108 600 743" role="img" aria-label="Un michi gris echado sobre un televisor con dos escenas de Halo en pantalla dividida y dos controles">
       <path d="M230 445H370L390 482H210Z" fill="#2b1030"/><rect x="10" y="8" width="580" height="440" rx="20" fill="#2b1030"/>
       <image href="fotos/halo-1.jpg" x="28" y="26" width="544" height="198" preserveAspectRatio="xMidYMin slice"/>
       <image href="fotos/halo-2.jpg" x="28" y="232" width="544" height="198" preserveAspectRatio="xMidYMid slice"/>
+      <g data-cat="gris" data-pose="loaf" transform="translate(400 10)"></g>
       <g transform="translate(0 104)">
       <g id="pad" transform="rotate(-8 170 445)">
         <path d="M90 380Q110 362 140 372H200Q230 362 250 380Q282 430 280 490Q276 526 246 512L212 474H128L94 512Q64 526 60 490Q58 430 90 380Z" fill="#fff8fb"/>
@@ -302,6 +349,11 @@ svg { display: block; width: 100%; height: auto; }
       <div class="print wide"><div class="photo"><img src="fotos/columnas.jpg" alt="Los dos con lentes de sol, sentados en unas escalinatas" loading="lazy"></div></div>
     </div>
   </div>
+  <svg class="trio" id="trio" viewBox="0 0 500 212" role="img" aria-label="Los tres michis esperan la respuesta">
+      <g data-cat="siamesa" data-pose="sit" transform="translate(85 68)"></g>
+      <g data-cat="gris" data-pose="sit" transform="translate(245 68)"></g>
+      <g data-cat="naranja" data-pose="sit" transform="translate(400 68)"></g>
+  </svg>
   <h2>¿Pasamos el 31 juntos?</h2>
   <div class="choices">
     <button class="yes" id="yes">Sí, quiero</button>
@@ -329,6 +381,80 @@ $('envelope').addEventListener('click', () => {
   $('teaser').setAttribute('aria-hidden', 'true');
   holder.inert = false;
 });
+
+// Cats. Each one is drawn from its own colors and mood, centered on the head
+const cats = {
+  siamesa: { fur: '#f3e2c7', point: '#3b2723', chest: '#fff5e4', line: '#d9b799', wide: 1 },
+  gris: { fur: '#bcc0cb', point: '#6f7480', chest: '#dfe2e9', line: '#eef0f5', wide: 1.32 },
+  naranja: { fur: '#f28c33', point: '#c9611a', chest: '#ffe6c7', line: '#7a3510', wide: .95 },
+};
+const ear = (c, side) => `<g transform="scale(${side} 1)"><g class="ear"><path d="M12 -34L38 -62Q46 -64 47 -54L48 -10Z" fill="${c.point}"/><path d="M24 -36L38 -50L41 -26Z" fill="#e79aa0" opacity=".7"/></g></g>`;
+const face = {
+  // Heavy slanted lids and a frown
+  siamesa: c => `<path d="M0 -30C30 -30 39 -8 34 14C30 34 14 40 0 40S-30 34 -34 14C-39 -8 -30 -30 0 -30Z" fill="${c.point}"/>
+    <g class="eyes"><ellipse cx="-18" cy="0" rx="12" ry="10" fill="#57b4f2"/><ellipse cx="18" cy="0" rx="12" ry="10" fill="#57b4f2"/><ellipse cx="-16" cy="2" rx="3.5" ry="7" fill="#160d12"/><ellipse cx="16" cy="2" rx="3.5" ry="7" fill="#160d12"/>
+    <path d="M-34 -13H-3V3L-34 -7ZM34 -13H3V3L34 -7Z" fill="${c.point}"/><path d="M-32 -7L-5 2M32 -7L5 2" stroke="#160d12" stroke-width="4" stroke-linecap="round"/></g>
+    <path d="M-5 14H5L0 20Z" fill="#160d12"/><path d="M-12 31Q0 20 12 31" fill="none" stroke="${c.line}" stroke-width="3.5" stroke-linecap="round"/>`,
+  // Round, calm, very light blue eyes
+  gris: c => `<path d="M0 -26C27 -26 38 -6 34 14C30 34 14 40 0 40S-30 34 -34 14C-38 -6 -27 -26 0 -26Z" fill="${c.point}"/>
+    <g class="eyes"><circle cx="-19" cy="-1" r="12.5" fill="#8fe0ff"/><circle cx="19" cy="-1" r="12.5" fill="#8fe0ff"/><ellipse cx="-19" cy="-1" rx="5" ry="9" fill="#1b2233"/><ellipse cx="19" cy="-1" rx="5" ry="9" fill="#1b2233"/><circle cx="-22" cy="-6" r="3" fill="#fff"/><circle cx="16" cy="-6" r="3" fill="#fff"/></g>
+    <path d="M-5 14H5L0 20Z" fill="#33363f"/><path d="M-12 24Q-6 31 0 23Q6 31 12 24" fill="none" stroke="${c.line}" stroke-width="3" stroke-linecap="round"/>`,
+  // Huge mismatched pupils and the tongue out
+  naranja: c => `<path d="M0 -40V-22M-13 -38L-10 -24M13 -38L10 -24M-49 6L-36 8M-47 18L-35 17M49 6L36 8M47 18L35 17" stroke="${c.point}" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="23" rx="22" ry="16" fill="${c.chest}"/>
+    <g class="eyes"><circle cx="-19" cy="-3" r="15" fill="#fffbe0"/><circle cx="19" cy="-3" r="13" fill="#fffbe0"/><circle cx="-16" cy="-5" r="9.5" fill="#22140c"/><circle cx="22" cy="0" r="6" fill="#22140c"/><circle cx="-19" cy="-9" r="3" fill="#fff"/><circle cx="20" cy="-2" r="2" fill="#fff"/></g>
+    <path d="M-5 13H5L0 19Z" fill="#d4525c"/><path d="M-13 22Q0 27 13 22Q11 39 0 39T-13 22Z" fill="#5a1f1a"/><path d="M-4 30H9V41Q9 48 3 48T-4 41Z" fill="#ef6f86"/>`,
+};
+const head = (k, c) => `<g class="head">${ear(c, -1)}${ear(c, 1)}<ellipse cx="0" cy="2" rx="${k === 'gris' ? 57 : 51}" ry="43" fill="${c.fur}"/>${face[k](c)}<path d="M-38 17L-66 12M-38 23L-65 27M38 17L66 12M38 23L65 27" stroke="${c.line}" stroke-width="2.5" stroke-linecap="round"/></g>`;
+const paws = c => `<rect x="-42" y="24" width="30" height="30" rx="14" fill="${c.point}"/><rect x="12" y="24" width="30" height="30" rx="14" fill="${c.point}"/>`;
+const stripes = c => `<path d="M-46 72L-30 76M-51 90L-33 93M46 72L30 76M51 90L33 93" stroke="${c.point}" stroke-width="6" stroke-linecap="round"/>`;
+const sit = (k, c) => `<g class="hop"><g transform="translate(${(c.wide - 1) * 50} 0)"><path class="tail" d="M44 128C92 130 104 96 82 66" fill="none" stroke="${c.point}" stroke-width="17" stroke-linecap="round"/></g>
+  <g class="breathe"><g transform="scale(${c.wide} 1)"><path d="M-30 26C-58 62 -60 100 -52 128Q-49 140 -36 140H36Q49 140 52 128C60 100 58 62 30 26Z" fill="${c.fur}"/><ellipse cx="0" cy="72" rx="24" ry="34" fill="${c.chest}"/>${k === 'naranja' ? stripes(c) : ''}</g></g>
+  <rect x="-28" y="112" width="26" height="28" rx="12" fill="${c.point}"/><rect x="2" y="112" width="26" height="28" rx="12" fill="${c.point}"/>${head(k, c)}</g>`;
+const poses = {
+  sit, head, paws: (k, c) => paws(c),
+  peek: (k, c) => `<g transform="translate(62 0)"><path class="tail" d="M0 60C6 20 40 20 28 -36" fill="none" stroke="${c.point}" stroke-width="17" stroke-linecap="round"/></g>${head(k, c)}`,
+  party: (k, c) => sit(k, c) + `<path d="M-20 -36L4 -88L24 -34Q2 -26 -20 -36Z" fill="#d42f35"/><path d="M-11 -54L14 -60M-16 -43L20 -46" stroke="#f8bd38" stroke-width="6"/><circle cx="4" cy="-89" r="9" fill="#f8bd38"/>`,
+  loaf: (k, c) => `<g class="loaf"><g class="breathe"><path d="M-104 0C-118 -58 -70 -74 -10 -74H30C96 -74 122 -40 112 0Z" fill="${c.fur}"/></g><path class="tail" d="M100 -8C128 10 96 44 112 82" fill="none" stroke="${c.point}" stroke-width="18" stroke-linecap="round"/><rect x="-92" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><rect x="-46" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><g transform="translate(-52 -50) scale(.92)">${head(k, c)}</g></g>`,
+  run: (k, c) => `<path class="tail" d="M-62 -6C-96 -8 -106 -34 -88 -62" fill="none" stroke="${c.point}" stroke-width="15" stroke-linecap="round"/>
+    ${[[-52, 30], [-34, 18]].map(([a, b]) => `<path class="legs" d="M${a} 18V58M${b} 18V58" stroke="${c.point}" stroke-width="14" stroke-linecap="round"/>`).join('')}
+    <rect x="-74" y="-26" width="132" height="56" rx="28" fill="${c.fur}"/><path d="M-44 -25V-6M-22 -25V-4M0 -25V-6" stroke="${c.point}" stroke-width="7" stroke-linecap="round"/><g transform="translate(64 -24) scale(.82)">${head(k, c)}</g>`,
+};
+const drawCat = el => {
+  el.classList.add(el.dataset.cat);
+  el.innerHTML = poses[el.dataset.pose](el.dataset.cat, cats[el.dataset.cat]);
+};
+document.querySelectorAll('[data-cat]').forEach(drawCat);
+
+// The orange one dashes across the first time each of these screens appears
+let dashes = 0;
+function dash(screen) {
+  const left = dashes++ % 2;
+  const runner = document.createElement('div');
+  runner.className = 'runner';
+  runner.setAttribute('aria-hidden', 'true');
+  runner.innerHTML = `<svg viewBox="-115 -85 235 166"><g transform="scale(${left ? -1 : 1} 1)"><g data-cat="naranja" data-pose="run"></g></g></svg>`;
+  drawCat(runner.querySelector('[data-cat]'));
+  screen.append(runner);
+  const w = runner.offsetWidth, path = [`translateX(${-w}px)`, `translateX(${innerWidth}px)`];
+  if (left) path.reverse();
+  runner.animate({ transform: path }, { duration: 1100 + innerWidth * .7, delay: 700, fill: 'both' }).onfinish = () => runner.remove();
+}
+if (!calm) {
+  const watch = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    watch.unobserve(e.target);
+    dash(e.target);
+  }), { threshold: .8 });
+  document.querySelectorAll('.paint, .reverse, .midnight, .game').forEach(el => watch.observe(el));
+}
+
+// The trio reacts to the answer
+function react(mood) {
+  $('trio').classList.remove('happy', 'angry');
+  $('trio').getBoundingClientRect(); // restarts the animation
+  $('trio').classList.add(mood);
+}
 
 // Mouse wheel: one gesture moves exactly one screen. Touch uses CSS scroll snap.
 const screens = [...document.querySelectorAll('.cover, .scene, .us')];
@@ -380,11 +506,13 @@ setInterval(tick, 10000);
 // The joke: saying no changes nothing
 $('no').addEventListener('click', () => {
   $('answer').textContent = 'No me importa, igual lo vas a pasar conmigo.';
+  react('angry');
 });
 
 // Answer
 $('yes').addEventListener('click', () => {
   $('answer').textContent = '¡Te amo!';
+  react('happy');
   if (calm) return;
   const from = $('yes').getBoundingClientRect();
   const colors = ['#d42f35', '#f8bd38', '#182170', '#0f4a40', '#fff8fb'];
