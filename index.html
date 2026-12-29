@@ -59,7 +59,7 @@ svg { display: block; width: 100%; height: auto; }
 /* Photos */
 .photo { position: relative; overflow: hidden; background: #f3cbd8; border-radius: 3px; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.card .photo img { object-position: 50% 76%; }
+.card .photo img { object-position: 78% 50%; }
 
 /* Scenes: from dusk to late night */
 .scene { position: relative; overflow: clip; height: 100dvh; min-height: 34rem; display: grid; grid-template: minmax(0, 1fr) auto / 1fr 1.1fr; align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: clamp(1.5rem, 5dvh, 3.5rem) clamp(1.25rem, 7vw, 7rem) clamp(1.25rem, 4dvh, 2.5rem); background: var(--bg); }
@@ -81,42 +81,31 @@ svg { display: block; width: 100%; height: auto; }
 .reel { transform-box: fill-box; transform-origin: center; animation: rewind 5s linear infinite; }
 @keyframes rewind { to { transform: rotate(-360deg); } }
 
-/* Cats */
-.eyes, .ear, .tail, .legs, .head, .steal, .pop, .breathe { transform-box: fill-box; }
-.eyes { transform-origin: center; animation: blink 4.5s infinite; }
-.gris .eyes { animation-duration: 6s; animation-delay: -2s; }
-.naranja .eyes { animation-duration: 2.7s; }
-.tail { transform-origin: 0 100%; animation: sway 2.4s ease-in-out infinite alternate; }
-.siamesa .tail { animation: flick 3.2s ease-in-out infinite; }
-.naranja .tail { animation-duration: .45s; }
-.loaf .tail { transform-origin: 50% 0; }
-.ear { transform-origin: 50% 100%; animation: twitch 5s infinite; }
-.breathe { transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite alternate; }
-.head { transform-origin: 50% 80%; }
-.naranja .head { animation: crazy 3.4s infinite; }
-.steal { animation: steal 4s ease-in-out infinite; }
-.pop { animation: pop 5s infinite; }
-.legs { transform-origin: 50% 0; animation: run .16s linear infinite alternate; }
-.legs + .legs { animation-direction: alternate-reverse; }
-@keyframes blink { 0%, 93%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
-@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
-@keyframes flick { 0%, 55%, 100% { transform: none; } 62% { transform: rotate(22deg); } 70% { transform: rotate(-8deg); } 78% { transform: rotate(18deg); } }
-@keyframes twitch { 0%, 90%, 100% { transform: none; } 93%, 97% { transform: rotate(-9deg); } 95% { transform: rotate(6deg); } }
-@keyframes breathe { to { transform: scale(1.03, 1.025); } }
-@keyframes crazy { 0%, 40%, 100% { transform: none; } 46%, 60% { transform: rotate(24deg); } 66%, 86% { transform: rotate(-22deg); } }
-@keyframes steal { 0%, 45%, 100% { transform: translate(-22px, -14px); } 60%, 72% { transform: translate(6px, 6px); } 66% { transform: none; } }
-@keyframes pop { 0%, 12%, 88%, 100% { transform: translateY(110px); } 18%, 50% { transform: none; } 54% { transform: translateY(45px); } 58%, 82% { transform: translateY(-3px); } }
-@keyframes run { from { transform: rotate(38deg); } to { transform: rotate(-38deg); } }
+/* Cats: idle movement is driven by the script */
 .cover-cat { position: absolute; z-index: 6; width: 34%; left: 60%; bottom: calc(var(--w) * .655); pointer-events: none; }
-.open .cover-cat { animation: leap 1s ease-in forwards; }
-@keyframes leap { 25% { transform: translate(12%, -45%) rotate(10deg); } 100% { transform: translate(60%, 110vh) rotate(70deg); visibility: hidden; } }
-.runner { position: absolute; z-index: 1; left: 0; bottom: 0; width: clamp(7rem, 16vw, 11rem); pointer-events: none; }
+.open .cover-cat { transform-origin: 40% 100%; animation: leap 1.25s forwards; }
+/* Crouch, spring up, fall */
+@keyframes leap {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  18% { transform: scale(1.12, .8); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  48% { transform: translate(22%, -62%) rotate(9deg) scale(.95, 1.08); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  100% { transform: translate(75%, 110vh) rotate(38deg); visibility: hidden; }
+}
+.pow { fill: none; stroke-width: 8; stroke-linecap: round; }
+.paint .art, .reverse .art { overflow: visible; }
 .trio { max-width: 27rem; margin: 0 auto -.35rem; overflow: visible; }
-.trio.happy [data-cat] .hop { animation: hop .45s ease-out 4 alternate; }
-.trio.happy [data-cat="gris"] .hop { animation-delay: .12s; }
-.trio.angry [data-cat="siamesa"] .hop { transform-box: fill-box; transform-origin: 50% 100%; animation: glare 1.8s ease-in-out; }
-@keyframes hop { to { transform: translateY(-38px); } }
-@keyframes glare { 20%, 80% { transform: scale(1.4); } }
+.trio .hop { transform-box: fill-box; transform-origin: 50% 100%; }
+.trio.happy .hop { animation: hop .72s 3; }
+.trio.happy .gris .hop { animation: hop .95s .1s 2; }
+.trio.happy .naranja .hop { animation: hop .5s 5; }
+.trio.angry .siamesa .hop { animation: glare 2.2s cubic-bezier(.4, 0, .2, 1); }
+@keyframes hop {
+  0%, 100% { transform: none; animation-timing-function: ease-in-out; }
+  18% { transform: scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  50% { transform: translateY(-26%) scale(.95, 1.06); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  82% { transform: scale(1.09, .9); animation-timing-function: ease-out; }
+}
+@keyframes glare { 22%, 78% { transform: scale(1.4); } }
 
 /* Us */
 .us { padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 6vw, 6rem); text-align: center; }
@@ -172,7 +161,7 @@ svg { display: block; width: 100%; height: auto; }
     <!-- The card lives over the envelope and is clipped by its lower edge -->
     <div class="card-holder" id="holder" inert>
       <div class="card">
-        <div class="photo"><img src="fotos/caratula.jpg" alt="Nosotros dos entre las palmeras"></div>
+        <div class="photo"><img src="fotos/portada.jpg" alt="Nosotros dos, abrazados y riéndonos"></div>
         <h1>Te invito a pasar el 31 conmigo</h1>
         <p>Jueves 31 de diciembre, desde las 20:00, en casa</p>
       </div>
@@ -188,7 +177,7 @@ svg { display: block; width: 100%; height: auto; }
       <h2>Pintar y picada</h2>
       <p>Arrancamos con marcadores en una mano y queso en la otra. No hace falta saber dibujar.</p>
     </div>
-    <svg class="art" viewBox="0 0 600 560" role="img" aria-label="Un dibujo a medio pintar con marcadores, con una tabla de picada y un michi gris robando queso">
+    <svg class="art" viewBox="0 0 600 560" role="img" aria-label="Un dibujo a medio pintar con marcadores, una tabla de picada, un michi gris robando queso y una naranja que salta sobre la mesa">
       <g stroke="#7a3b1d" stroke-width="16" stroke-linecap="round"><path d="M300 20V90M205 340L140 535M395 340L460 535M300 350V500"/></g>
       <rect x="125" y="60" width="350" height="285" rx="4" fill="#fff8fb"/>
       <path d="M145 80H455V215C400 190 350 235 290 212S190 190 145 222Z" fill="#f7a3bb"/>
@@ -201,11 +190,16 @@ svg { display: block; width: 100%; height: auto; }
       <g data-cat="gris" data-pose="sit" transform="translate(78 352)"></g>
       <ellipse cx="300" cy="478" rx="250" ry="58" fill="#7a3b1d"/><ellipse cx="300" cy="466" rx="250" ry="58" fill="#b9653a"/>
       <path d="M95 455L190 425 205 470 110 490Z" fill="#fff0b3"/><path d="M95 455L110 490V506L95 472Z M110 490L205 470V486L110 506Z" fill="#f4d160"/><circle cx="145" cy="462" r="7" fill="#f4d160"/><circle cx="174" cy="450" r="5" fill="#f4d160"/>
-      <path class="steal" d="M88 408Q108 412 128 438" stroke="#6f7480" stroke-width="25" stroke-linecap="round" fill="none"/>
-      <g fill="#a8232c"><ellipse cx="260" cy="455" rx="30" ry="18"/><ellipse cx="294" cy="468" rx="30" ry="18" fill="#c23a40"/><ellipse cx="328" cy="481" rx="30" ry="18"/></g>
-      <g fill="#ffc9cf"><circle cx="252" cy="452" r="4"/><circle cx="268" cy="459" r="3"/><circle cx="286" cy="465" r="4"/><circle cx="303" cy="472" r="3"/><circle cx="321" cy="479" r="4"/><circle cx="338" cy="485" r="3"/></g>
-      <g fill="#4f7d2b"><circle cx="410" cy="448" r="16"/><circle cx="443" cy="460" r="16"/><circle cx="406" cy="480" r="16"/></g><g fill="#d42f35"><circle cx="414" cy="445" r="5"/><circle cx="447" cy="457" r="5"/><circle cx="410" cy="477" r="5"/></g>
+      <path id="steal-arm" d="M86 408Q103 407 106 420" stroke="#6f7480" stroke-width="25" stroke-linecap="round" fill="none"/>
+      <g id="crumb" transform="scale(0)"><path d="M-13 9L11 -11L15 11Z" fill="#f4d160"/><circle cx="6" cy="3" r="3" fill="#d9ae35"/></g>
+      <g fill="#a8232c"><ellipse cx="260" cy="455" rx="30" ry="18"/><ellipse cx="294" cy="468" rx="30" ry="18" fill="#c23a40"/></g>
+      <g fill="#ffc9cf"><circle cx="252" cy="452" r="4"/><circle cx="268" cy="459" r="3"/><circle cx="286" cy="465" r="4"/><circle cx="303" cy="472" r="3"/></g>
+      <g id="salami"><ellipse cx="328" cy="481" rx="30" ry="18" fill="#a8232c"/><circle cx="321" cy="479" r="4" fill="#ffc9cf"/><circle cx="338" cy="485" r="3" fill="#ffc9cf"/></g>
+      <g fill="#4f7d2b"><circle cx="410" cy="448" r="16"/><circle cx="406" cy="480" r="16"/></g><g fill="#d42f35"><circle cx="414" cy="445" r="5"/><circle cx="410" cy="477" r="5"/></g>
       <g fill="#ffe3a0"><rect x="466" y="450" width="42" height="13" rx="6" transform="rotate(-24 487 456)"/><rect x="462" y="475" width="42" height="13" rx="6" transform="rotate(14 483 481)"/></g>
+      <g id="olive"><circle cx="443" cy="460" r="16" fill="#4f7d2b"/><circle cx="447" cy="457" r="5" fill="#d42f35"/></g>
+      <g data-cat="naranja" data-pose="run"></g>
+      <path id="paint-pow" class="pow" stroke="#d42f35"/>
     </svg>
     <a class="following" href="#sushi">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -229,7 +223,7 @@ svg { display: block; width: 100%; height: auto; }
       <text x="409" y="76">5</text><text x="86" y="398">E</text>
       <text x="475" y="76">6</text><text x="86" y="464">F</text>
       </g>
-      <rect x="118" y="104" width="186" height="46" rx="20" fill="#fff8fb"/><rect x="117" y="100" width="188" height="37" rx="17" fill="#f4735a"/><path d="M140 105L130 132M166 105L156 132M192 105L182 132M218 105L208 132M244 105L234 132M270 105L260 132" stroke="#ffd0c2" stroke-width="6" stroke-linecap="round"/>
+      <g id="salmon"><rect x="118" y="104" width="186" height="46" rx="20" fill="#fff8fb"/><rect x="117" y="100" width="188" height="37" rx="17" fill="#f4735a"/><path d="M140 105L130 132M166 105L156 132M192 105L182 132M218 105L208 132M244 105L234 132M270 105L260 132" stroke="#ffd0c2" stroke-width="6" stroke-linecap="round"/></g>
       <rect x="316" y="434" width="120" height="46" rx="20" fill="#fff8fb"/><rect x="315" y="430" width="122" height="37" rx="17" fill="#d42f35"/><path d="M338 435L328 462M364 435L354 462M390 435L380 462M416 435L406 462" stroke="#f58a8d" stroke-width="6" stroke-linecap="round"/>
       <circle cx="211" cy="257" r="29" fill="#2b1030"/><circle cx="211" cy="257" r="22" fill="#fff8fb"/><circle cx="211" cy="257" r="10" fill="#9cc653"/>
       <circle cx="211" cy="323" r="29" fill="#2b1030"/><circle cx="211" cy="323" r="22" fill="#fff8fb"/><circle cx="211" cy="323" r="10" fill="#9cc653"/>
@@ -241,7 +235,8 @@ svg { display: block; width: 100%; height: auto; }
       <circle cx="277" cy="191" r="9" fill="#fff8fb"/>
       <path d="M392 306L426 340M426 306L392 340" stroke="#d42f35" stroke-width="11" stroke-linecap="round"/>
       <g transform="translate(418 210) rotate(12)"><path d="M-34 8L70 -190" stroke="#65285f" stroke-width="13" stroke-linecap="round"/><circle cx="0" cy="0" r="29" fill="#0f4a40"/><circle cx="0" cy="0" r="22" fill="#fff8fb"/><circle cx="0" cy="0" r="10" fill="#f8bd38"/><path d="M33 14L112 -178" stroke="#f8bd38" stroke-width="13" stroke-linecap="round"/></g>
-      <g data-cat="siamesa" data-pose="paws" transform="translate(190 -2)"></g>
+      <g data-cat="siamesa" data-pose="paw" transform="translate(190 -2)"></g>
+      <path id="poke-arm" d="M215 26Q219 30 217 38" stroke="#3b2723" stroke-width="28" stroke-linecap="round" fill="none"/>
     </svg>
     <a class="following" href="#audio">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -253,8 +248,8 @@ svg { display: block; width: 100%; height: auto; }
       <p>Uno graba una frase, la pasamos al revés y el otro tiene que imitarla. Con algo dulce y algo rico para tomar.</p>
       <button id="flip" aria-live="polite">oma et</button>
     </div>
-    <svg class="art" viewBox="0 -25 600 545" role="img" aria-label="Una michi naranja asoma detrás de un casete rebobinando entre una copa helada y un trago">
-      <g class="pop"><g data-cat="naranja" data-pose="head" transform="translate(345 40)"></g></g>
+    <svg class="art" viewBox="0 -25 600 545" role="img" aria-label="Una michi naranja asoma detrás de un casete y se roba la cereza de una copa helada, junto a un trago">
+      <g id="peeker" transform="translate(345 40)"><g data-cat="naranja" data-pose="head"></g></g>
       <g transform="rotate(-6 300 215)">
         <rect x="85" y="75" width="430" height="275" rx="24" fill="#f7a3bb"/><rect x="118" y="105" width="364" height="165" rx="12" fill="#fff8fb"/>
         <path d="M118 225H482V258Q482 270 470 270H130Q118 270 118 258Z" fill="#d42f35"/><path d="M118 205H482V225H118Z" fill="#f8bd38"/>
@@ -265,16 +260,19 @@ svg { display: block; width: 100%; height: auto; }
         <path d="M300 178L272 198 300 218ZM330 178L302 198 330 218Z" fill="#f8bd38"/>
         <path d="M165 350L185 295H415L435 350Z" fill="#df7f9c"/><circle cx="215" cy="328" r="9" fill="#65285f"/><circle cx="385" cy="328" r="9" fill="#65285f"/>
       </g>
+      <g id="peeker-paws" transform="translate(345 74) rotate(-6) translate(0 -40)"><g id="paw-left" data-cat="naranja" data-pose="paw"></g><g id="paw-right" data-cat="naranja" data-pose="paw" transform="translate(54 0)"></g></g>
       <g>
-        <circle cx="105" cy="308" r="44" fill="#fff0c4"/><circle cx="165" cy="308" r="44" fill="#a7512e"/><circle cx="135" cy="268" r="44" fill="#f4735a"/><circle cx="135" cy="219" r="15" fill="#d42f35"/><path d="M137 205Q142 186 158 182" stroke="#9cc653" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="105" cy="308" r="44" fill="#fff0c4"/><circle cx="165" cy="308" r="44" fill="#a7512e"/><circle cx="135" cy="268" r="44" fill="#f4735a"/>
         <path d="M45 318H225Q220 405 151 414V465H195Q203 465 203 480H67Q67 465 75 465H119V414Q50 405 45 318Z" fill="#a9d9e8"/>
       </g>
       <g>
-        <path d="M520 270L555 175" stroke="#fff8fb" stroke-width="9" stroke-linecap="round"/>
+        <path id="straw" d="M520 270L555 175" stroke="#fff8fb" stroke-width="9" stroke-linecap="round"/>
         <path d="M418 268H568L550 480H436Z" fill="#a9d9e8"/><path d="M423 315H564L550 480H436Z" fill="#f8a22f"/><path d="M430 400H557L550 480H436Z" fill="#d42f35"/>
         <rect x="450" y="325" width="42" height="42" rx="7" fill="#fff0c4" opacity=".75" transform="rotate(14 471 346)"/><rect x="500" y="350" width="38" height="38" rx="7" fill="#fff0c4" opacity=".75" transform="rotate(-18 519 369)"/>
         <circle cx="425" cy="268" r="37" fill="#f8bd38"/><circle cx="425" cy="268" r="28" fill="#fff0c4"/><path d="M425 242V294M399 268H451M407 250L443 286M443 250L407 286" stroke="#f8bd38" stroke-width="5"/>
       </g>
+      <path id="sneak-arm" stroke="#c9611a" stroke-width="28" stroke-linecap="round" fill="none"/>
+      <g id="cherry"><circle cx="135" cy="219" r="15" fill="#d42f35"/><path d="M137 205Q142 186 158 182" stroke="#9cc653" stroke-width="5" fill="none" stroke-linecap="round"/></g>
     </svg>
     <a class="following" href="#brindis">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -286,7 +284,7 @@ svg { display: block; width: 100%; height: auto; }
       <p>Chocamos las copas y leemos la carta de 2026, para despedir el año como corresponde.</p>
       <p class="countdown" id="countdown"></p>
     </div>
-    <svg class="art" viewBox="0 0 600 600" role="img" aria-label="Dos copas brindan bajo los fuegos artificiales, junto a una carta de 2026 y dos michis con gorro de fiesta">
+    <svg class="art" viewBox="0 0 600 600" role="img" aria-label="Dos copas brindan bajo los fuegos artificiales, junto a una carta de 2026, dos michis con gorro de fiesta y una michi naranja que salta">
       <g id="fireworks" stroke-linecap="round"></g>
       <g id="glass" transform="rotate(14 215 330)">
         <path d="M170 190H260L254 340Q250 378 215 382Q180 378 176 340Z" fill="#a9d9e8"/><path d="M173 245H258L254 340Q250 378 215 382Q180 378 176 340Z" fill="#f8bd38"/>
@@ -294,12 +292,14 @@ svg { display: block; width: 100%; height: auto; }
         <path d="M215 380V500M175 504H255" stroke="#a9d9e8" stroke-width="12" stroke-linecap="round"/>
       </g>
       <use href="#glass" transform="translate(600 0) scale(-1 1)"/>
+      <g data-cat="naranja" data-pose="run"></g>
       <g data-cat="gris" data-pose="party" transform="translate(92 476) scale(.85)"></g>
       <g data-cat="siamesa" data-pose="party" transform="translate(500 476) scale(.85)"></g>
       <g transform="rotate(-4 300 520)">
         <rect x="185" y="435" width="230" height="145" rx="8" fill="#f7a3bb"/><path d="M185 443L300 525 415 443Q413 435 405 435H195Q187 435 185 443Z" fill="#fff8fb"/><path d="M300 548C276 531 270 516 280 508Q291 501 300 514Q309 501 320 508C330 516 324 531 300 548Z" fill="#d42f35"/>
         <text x="390" y="567" text-anchor="end" font-family="Caprasimo, Georgia, serif" font-size="24" fill="#2b1030">2026</text>
       </g>
+      <path id="toast-pow" class="pow" stroke="#f8bd38"/>
     </svg>
     <a class="following" href="#halo">Siguiente plan<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -310,23 +310,25 @@ svg { display: block; width: 100%; height: auto; }
       <h2>Halo en la Xbox</h2>
       <p>Primera partida del año. Sillón, manta y pantalla dividida hasta que nos gane el sueño.</p>
     </div>
-    <svg class="art" viewBox="0 -108 600 743" role="img" aria-label="Un michi gris echado sobre un televisor con dos escenas de Halo en pantalla dividida y dos controles">
+    <svg class="art" viewBox="0 -108 600 743" role="img" aria-label="Un michi gris echado sobre un televisor y una naranja jugando con un control, con dos escenas de Halo en pantalla dividida y dos controles">
       <path d="M230 445H370L390 482H210Z" fill="#2b1030"/><rect x="10" y="8" width="580" height="440" rx="20" fill="#2b1030"/>
       <image href="fotos/halo-1.jpg" x="28" y="26" width="544" height="198" preserveAspectRatio="xMidYMin slice"/>
       <image href="fotos/halo-2.jpg" x="28" y="232" width="544" height="198" preserveAspectRatio="xMidYMid slice"/>
       <g data-cat="gris" data-pose="loaf" transform="translate(400 10)"></g>
+      <g data-cat="naranja" data-pose="sit" transform="translate(300 503) scale(.94)"></g>
       <g transform="translate(0 104)">
       <g id="pad" transform="rotate(-8 170 445)">
         <path d="M90 380Q110 362 140 372H200Q230 362 250 380Q282 430 280 490Q276 526 246 512L212 474H128L94 512Q64 526 60 490Q58 430 90 380Z" fill="#fff8fb"/>
         <circle cx="116" cy="410" r="18" fill="#2b1030"/><circle cx="198" cy="446" r="16" fill="#2b1030"/><path d="M142 432V460M128 446H156" stroke="#2b1030" stroke-width="10" stroke-linecap="round"/><circle cx="170" cy="393" r="9" fill="#9cc653"/>
         <circle cx="226" cy="394" r="8" fill="#f8bd38"/><circle cx="226" cy="426" r="8" fill="#4f9d3b"/><circle cx="210" cy="410" r="8" fill="#3a63d8"/><circle cx="242" cy="410" r="8" fill="#d42f35"/>
       </g>
-      <g transform="translate(262 4) rotate(8 170 445)">
+      <g id="blue-pad"><g transform="translate(262 4) rotate(8 170 445)">
         <path d="M90 380Q110 362 140 372H200Q230 362 250 380Q282 430 280 490Q276 526 246 512L212 474H128L94 512Q64 526 60 490Q58 430 90 380Z" fill="#2f6be0"/>
         <circle cx="116" cy="410" r="18" fill="#173a8f"/><circle cx="198" cy="446" r="16" fill="#173a8f"/><path d="M142 432V460M128 446H156" stroke="#173a8f" stroke-width="10" stroke-linecap="round"/><circle cx="170" cy="393" r="9" fill="#fff8fb"/>
         <circle cx="226" cy="394" r="8" fill="#a9c8ff"/><circle cx="226" cy="426" r="8" fill="#a9c8ff"/><circle cx="210" cy="410" r="8" fill="#a9c8ff"/><circle cx="242" cy="410" r="8" fill="#a9c8ff"/>
+      </g></g>
       </g>
-      </g>
+      <path id="swat-arm" d="M322 604Q330 598 330 592" stroke="#c9611a" stroke-width="25" stroke-linecap="round" fill="none"/>
     </svg>
     <a class="following" href="#nosotros">La mejor parte<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6L8 11L13 6"/></svg></a>
   </section>
@@ -384,70 +386,411 @@ $('envelope').addEventListener('click', () => {
 
 // Cats. Each one is drawn from its own colors and mood, centered on the head
 const cats = {
-  siamesa: { fur: '#f3e2c7', point: '#3b2723', chest: '#fff5e4', line: '#d9b799', wide: 1 },
-  gris: { fur: '#bcc0cb', point: '#6f7480', chest: '#dfe2e9', line: '#eef0f5', wide: 1.32 },
-  naranja: { fur: '#f28c33', point: '#c9611a', chest: '#ffe6c7', line: '#7a3510', wide: .95 },
+  siamesa: { fur: '#f3e2c7', point: '#3b2723', chest: '#fff5e4', line: '#d9b799', wide: 1,
+    tilt: 3.5, hold: [2.2, 4.5], stiff: 38, blink: .2, breath: 1.9, gaze: [5, 1.5], tail: [1.7, .1] },
+  gris: { fur: '#bcc0cb', point: '#6f7480', chest: '#dfe2e9', line: '#eef0f5', wide: 1.32,
+    tilt: 6, hold: [2.8, 5.5], stiff: 20, blink: .5, breath: 1.3, gaze: [5, 4], tail: [1.2, .17] },
+  naranja: { fur: '#f28c33', point: '#c9611a', chest: '#ffe6c7', line: '#7a3510', wide: .95,
+    tilt: 19, hold: [.5, 1.7], stiff: 110, blink: .16, breath: 3.4, gaze: [4, 4], tail: [5, .24] },
 };
 const ear = (c, side) => `<g transform="scale(${side} 1)"><g class="ear"><path d="M12 -34L38 -62Q46 -64 47 -54L48 -10Z" fill="${c.point}"/><path d="M24 -36L38 -50L41 -26Z" fill="#e79aa0" opacity=".7"/></g></g>`;
 const face = {
   // Heavy slanted lids and a frown
   siamesa: c => `<path d="M0 -30C30 -30 39 -8 34 14C30 34 14 40 0 40S-30 34 -34 14C-39 -8 -30 -30 0 -30Z" fill="${c.point}"/>
-    <g class="eyes"><ellipse cx="-18" cy="0" rx="12" ry="10" fill="#57b4f2"/><ellipse cx="18" cy="0" rx="12" ry="10" fill="#57b4f2"/><ellipse cx="-16" cy="2" rx="3.5" ry="7" fill="#160d12"/><ellipse cx="16" cy="2" rx="3.5" ry="7" fill="#160d12"/>
+    <g class="eyes"><ellipse cx="-18" cy="0" rx="12" ry="10" fill="#57b4f2"/><ellipse cx="18" cy="0" rx="12" ry="10" fill="#57b4f2"/><g class="pupils"><ellipse cx="-17" cy="2" rx="3.5" ry="7" fill="#160d12"/><ellipse cx="17" cy="2" rx="3.5" ry="7" fill="#160d12"/></g>
     <path d="M-34 -13H-3V3L-34 -7ZM34 -13H3V3L34 -7Z" fill="${c.point}"/><path d="M-32 -7L-5 2M32 -7L5 2" stroke="#160d12" stroke-width="4" stroke-linecap="round"/></g>
     <path d="M-5 14H5L0 20Z" fill="#160d12"/><path d="M-12 31Q0 20 12 31" fill="none" stroke="${c.line}" stroke-width="3.5" stroke-linecap="round"/>`,
   // Round, calm, very light blue eyes
   gris: c => `<path d="M0 -26C27 -26 38 -6 34 14C30 34 14 40 0 40S-30 34 -34 14C-38 -6 -27 -26 0 -26Z" fill="${c.point}"/>
-    <g class="eyes"><circle cx="-19" cy="-1" r="12.5" fill="#8fe0ff"/><circle cx="19" cy="-1" r="12.5" fill="#8fe0ff"/><ellipse cx="-19" cy="-1" rx="5" ry="9" fill="#1b2233"/><ellipse cx="19" cy="-1" rx="5" ry="9" fill="#1b2233"/><circle cx="-22" cy="-6" r="3" fill="#fff"/><circle cx="16" cy="-6" r="3" fill="#fff"/></g>
+    <g class="eyes"><circle cx="-19" cy="-1" r="12.5" fill="#8fe0ff"/><circle cx="19" cy="-1" r="12.5" fill="#8fe0ff"/><g class="pupils"><ellipse cx="-19" cy="-1" rx="5" ry="8" fill="#1b2233"/><ellipse cx="19" cy="-1" rx="5" ry="8" fill="#1b2233"/><circle cx="-21" cy="-5" r="2.6" fill="#fff"/><circle cx="17" cy="-5" r="2.6" fill="#fff"/></g></g>
     <path d="M-5 14H5L0 20Z" fill="#33363f"/><path d="M-12 24Q-6 31 0 23Q6 31 12 24" fill="none" stroke="${c.line}" stroke-width="3" stroke-linecap="round"/>`,
   // Huge mismatched pupils and the tongue out
   naranja: c => `<path d="M0 -40V-22M-13 -38L-10 -24M13 -38L10 -24M-49 6L-36 8M-47 18L-35 17M49 6L36 8M47 18L35 17" stroke="${c.point}" stroke-width="5" stroke-linecap="round"/>
     <ellipse cx="0" cy="23" rx="22" ry="16" fill="${c.chest}"/>
-    <g class="eyes"><circle cx="-19" cy="-3" r="15" fill="#fffbe0"/><circle cx="19" cy="-3" r="13" fill="#fffbe0"/><circle cx="-16" cy="-5" r="9.5" fill="#22140c"/><circle cx="22" cy="0" r="6" fill="#22140c"/><circle cx="-19" cy="-9" r="3" fill="#fff"/><circle cx="20" cy="-2" r="2" fill="#fff"/></g>
-    <path d="M-5 13H5L0 19Z" fill="#d4525c"/><path d="M-13 22Q0 27 13 22Q11 39 0 39T-13 22Z" fill="#5a1f1a"/><path d="M-4 30H9V41Q9 48 3 48T-4 41Z" fill="#ef6f86"/>`,
+    <g class="eyes"><circle cx="-19" cy="-3" r="15" fill="#fffbe0"/><circle cx="19" cy="-3" r="13" fill="#fffbe0"/><g class="pupils"><circle cx="-18" cy="-4" r="9.5" fill="#22140c"/><circle cx="20" cy="-2" r="6" fill="#22140c"/><circle cx="-21" cy="-8" r="3" fill="#fff"/><circle cx="18" cy="-4" r="2" fill="#fff"/></g></g>
+    <path d="M-5 13H5L0 19Z" fill="#d4525c"/><path d="M-13 22Q0 27 13 22Q11 39 0 39T-13 22Z" fill="#5a1f1a"/><path class="tongue" d="M-4 30H9V41Q9 48 3 48T-4 41Z" fill="#ef6f86"/>`,
 };
 const head = (k, c) => `<g class="head">${ear(c, -1)}${ear(c, 1)}<ellipse cx="0" cy="2" rx="${k === 'gris' ? 57 : 51}" ry="43" fill="${c.fur}"/>${face[k](c)}<path d="M-38 17L-66 12M-38 23L-65 27M38 17L66 12M38 23L65 27" stroke="${c.line}" stroke-width="2.5" stroke-linecap="round"/></g>`;
-const paws = c => `<rect x="-42" y="24" width="30" height="30" rx="14" fill="${c.point}"/><rect x="12" y="24" width="30" height="30" rx="14" fill="${c.point}"/>`;
+const paw = (c, x) => `<rect x="${x}" y="24" width="30" height="30" rx="14" fill="${c.point}"/>`;
 const stripes = c => `<path d="M-46 72L-30 76M-51 90L-33 93M46 72L30 76M51 90L33 93" stroke="${c.point}" stroke-width="6" stroke-linecap="round"/>`;
-const sit = (k, c) => `<g class="hop"><g transform="translate(${(c.wide - 1) * 50} 0)"><path class="tail" d="M44 128C92 130 104 96 82 66" fill="none" stroke="${c.point}" stroke-width="17" stroke-linecap="round"/></g>
+const tail = (c, w = 17) => `<path class="tail" fill="none" stroke="${c.point}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const sit = (k, c) => `<g class="hop">${tail(c)}
   <g class="breathe"><g transform="scale(${c.wide} 1)"><path d="M-30 26C-58 62 -60 100 -52 128Q-49 140 -36 140H36Q49 140 52 128C60 100 58 62 30 26Z" fill="${c.fur}"/><ellipse cx="0" cy="72" rx="24" ry="34" fill="${c.chest}"/>${k === 'naranja' ? stripes(c) : ''}</g></g>
   <rect x="-28" y="112" width="26" height="28" rx="12" fill="${c.point}"/><rect x="2" y="112" width="26" height="28" rx="12" fill="${c.point}"/>${head(k, c)}</g>`;
+const hat = '<g class="hat"><path d="M-20 -36L4 -88L24 -34Q2 -26 -20 -36Z" fill="#d42f35"/><path d="M-11 -54L14 -60M-16 -43L20 -46" stroke="#f8bd38" stroke-width="6"/><circle cx="4" cy="-89" r="9" fill="#f8bd38"/></g>';
 const poses = {
-  sit, head, paws: (k, c) => paws(c),
-  peek: (k, c) => `<g transform="translate(62 0)"><path class="tail" d="M0 60C6 20 40 20 28 -36" fill="none" stroke="${c.point}" stroke-width="17" stroke-linecap="round"/></g>${head(k, c)}`,
-  party: (k, c) => sit(k, c) + `<path d="M-20 -36L4 -88L24 -34Q2 -26 -20 -36Z" fill="#d42f35"/><path d="M-11 -54L14 -60M-16 -43L20 -46" stroke="#f8bd38" stroke-width="6"/><circle cx="4" cy="-89" r="9" fill="#f8bd38"/>`,
-  loaf: (k, c) => `<g class="loaf"><g class="breathe"><path d="M-104 0C-118 -58 -70 -74 -10 -74H30C96 -74 122 -40 112 0Z" fill="${c.fur}"/></g><path class="tail" d="M100 -8C128 10 96 44 112 82" fill="none" stroke="${c.point}" stroke-width="18" stroke-linecap="round"/><rect x="-92" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><rect x="-46" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><g transform="translate(-52 -50) scale(.92)">${head(k, c)}</g></g>`,
-  run: (k, c) => `<path class="tail" d="M-62 -6C-96 -8 -106 -34 -88 -62" fill="none" stroke="${c.point}" stroke-width="15" stroke-linecap="round"/>
-    ${[[-52, 30], [-34, 18]].map(([a, b]) => `<path class="legs" d="M${a} 18V58M${b} 18V58" stroke="${c.point}" stroke-width="14" stroke-linecap="round"/>`).join('')}
-    <rect x="-74" y="-26" width="132" height="56" rx="28" fill="${c.fur}"/><path d="M-44 -25V-6M-22 -25V-4M0 -25V-6" stroke="${c.point}" stroke-width="7" stroke-linecap="round"/><g transform="translate(64 -24) scale(.82)">${head(k, c)}</g>`,
+  sit, head,
+  paws: (k, c) => paw(c, -42) + paw(c, 12),
+  paw: (k, c) => paw(c, -42),
+  peek: (k, c) => tail(c) + head(k, c),
+  party: (k, c) => sit(k, c).replace(/<\/g><\/g>$/, `${hat}</g></g>`),
+  loaf: (k, c) => `<g class="breathe"><path d="M-104 0C-118 -58 -70 -74 -10 -74H30C96 -74 122 -40 112 0Z" fill="${c.fur}"/></g>${tail(c, 18)}<rect x="-92" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><rect x="-46" y="-16" width="38" height="20" rx="10" fill="${c.point}"/><g transform="translate(-52 -50) scale(.92)">${head(k, c)}</g>`,
+  // Seen from the side; the spine, legs and tail are bent on every frame
+  run: (k, c) => `${tail(c, 15)}<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="leg" stroke="#a94d12" stroke-width="13"/><path class="leg" stroke="#a94d12" stroke-width="13"/><path class="spine" stroke="${c.fur}" stroke-width="54"/><path class="stripes" stroke="${c.point}" stroke-width="7"/><path class="leg" stroke="${c.point}" stroke-width="14"/><path class="leg" stroke="${c.point}" stroke-width="14"/></g><g class="neck">${head(k, c)}</g>`,
 };
-const drawCat = el => {
-  el.classList.add(el.dataset.cat);
-  el.innerHTML = poses[el.dataset.pose](el.dataset.cat, cats[el.dataset.cat]);
-};
-document.querySelectorAll('[data-cat]').forEach(drawCat);
 
-// The orange one dashes across the first time each of these screens appears
-let dashes = 0;
-function dash(screen) {
-  const left = dashes++ % 2;
-  const runner = document.createElement('div');
-  runner.className = 'runner';
-  runner.setAttribute('aria-hidden', 'true');
-  runner.innerHTML = `<svg viewBox="-115 -85 235 166"><g transform="scale(${left ? -1 : 1} 1)"><g data-cat="naranja" data-pose="run"></g></g></svg>`;
-  drawCat(runner.querySelector('[data-cat]'));
-  screen.append(runner);
-  const w = runner.offsetWidth, path = [`translateX(${-w}px)`, `translateX(${innerWidth}px)`];
-  if (left) path.reverse();
-  runner.animate({ transform: path }, { duration: 1100 + innerWidth * .7, delay: 700, fill: 'both' }).onfinish = () => runner.remove();
+// Movement helpers
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, p) => Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * p) : a + (b - a) * p;
+// Eased value at time t from [time, value] stops
+function key(t, stops) {
+  const i = stops.findIndex(([at]) => at > t);
+  if (i < 0) return stops.at(-1)[1];
+  if (i === 0) return stops[0][1];
+  const [t0, a] = stops[i - 1], [t1, b] = stops[i];
+  const p = (t - t0) / (t1 - t0);
+  return mix(a, b, p * p * p * (p * (p * 6 - 15) + 10));
 }
-if (!calm) {
-  const watch = new IntersectionObserver(entries => entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    watch.unobserve(e.target);
-    dash(e.target);
-  }), { threshold: .8 });
-  document.querySelectorAll('.paint, .reverse, .midnight, .game').forEach(el => watch.observe(el));
+const spring = (x = 0) => ({ x, v: 0, to: x });
+function step(s, stiff, damp, dt) {
+  s.v += (stiff * (s.to - s.x) - damp * s.v) * dt;
+  s.x += s.v * dt;
 }
+const n1 = v => v.toFixed(1);
+const place = (el, value) => el && el.setAttribute('transform', value);
+
+// A tail is a chain: the wave starts at the base and reaches the tip later
+function bendTail(path, [x, y], from, to, length, t, speed, amp) {
+  const n = 11;
+  const pts = [[x, y]];
+  for (let i = 1; i <= n; i++) {
+    const p = i / n;
+    const a = (from + (to - from) * p) * Math.PI / 180 + Math.sin(t * speed - p * 2.6) * amp * (.35 + p * 1.5);
+    x += Math.cos(a) * length / n;
+    y += Math.sin(a) * length / n;
+    pts.push([x, y]);
+  }
+  let d = `M${n1(pts[0][0])} ${n1(pts[0][1])}`;
+  for (let i = 1; i < n; i++) d += `Q${n1(pts[i][0])} ${n1(pts[i][1])} ${n1((pts[i][0] + pts[i + 1][0]) / 2)} ${n1((pts[i][1] + pts[i + 1][1]) / 2)}`;
+  path.setAttribute('d', d);
+}
+const tails = { sit: [[40, 127], 12, -128, 104], party: [[40, 127], 12, -128, 104], peek: [[62, 62], -80, -62, 108], loaf: [[98, -14], 25, 100, 104] };
+
+const rigs = [];
+function addCat(el) {
+  const k = el.dataset.cat, pose = el.dataset.pose, c = cats[k];
+  el.classList.add(k);
+  el.innerHTML = poses[pose](k, c);
+  const q = name => el.querySelector('.' + name);
+  const rig = {
+    el, k, c, pose, svg: el.closest('svg'), phase: rand(0, 9), visible: false, nod: 0, look: null,
+    head: q('head'), eyes: q('eyes'), pupils: q('pupils'), tongue: q('tongue'), tail: q('tail'), breathe: q('breathe'),
+    ears: [...el.querySelectorAll('.ear')], legs: [...el.querySelectorAll('.leg')], spine: q('spine'), stripes: q('stripes'), neck: q('neck'),
+    tilt: spring(), gx: spring(), gy: spring(), earL: spring(), earR: spring(), nextMove: rand(.3, 2), nextBlink: rand(1, 4), nextTwitch: rand(1, 5),
+    hop: q('hop'), hat: q('hat'), bump: spring(), hatY: spring(), ouch: 0,
+  };
+  rigs.push(rig);
+  return rig;
+}
+
+let pointer = null;
+// On a phone they look where it was tapped
+addEventListener('pointerdown', e => { pointer = { x: e.clientX, y: e.clientY, at: performance.now() }; });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = { x: e.clientX, y: e.clientY, at: performance.now() }; });
+
+function moveCat(r, t, dt) {
+  const { c } = r;
+  if (r.head) {
+    if (t > r.nextMove) {
+      r.nextMove = t + rand(...c.hold);
+      r.tilt.to = rand(-1, 1) * c.tilt;
+      r.gx.to = rand(-1, 1);
+      r.gy.to = rand(-.7, .7);
+    }
+    // Something worth watching wins over idle glances
+    const target = r.look || (pointer && performance.now() - pointer.at < 2500 ? pointer : null);
+    if (target) {
+      const box = r.head.getBoundingClientRect();
+      const dx = target.x - box.x - box.width / 2, dy = target.y - box.y - box.height / 2;
+      const far = Math.max(90, Math.hypot(dx, dy));
+      r.gx.to = dx / far;
+      r.gy.to = dy / far;
+    }
+    step(r.tilt, c.stiff, Math.sqrt(c.stiff) * 1.25, dt);
+    step(r.gx, 90, 17, dt);
+    step(r.gy, 90, 17, dt);
+    const breath = Math.sin(t * c.breath + r.phase);
+    place(r.head, `translate(${n1(r.gx.x * 3)} ${n1(r.gy.x * 2 - breath * 1.3 + r.nod)}) rotate(${n1(r.tilt.x + r.gx.x * 2)} 0 34)`);
+    place(r.pupils, `translate(${n1(r.gx.x * c.gaze[0])} ${n1(r.gy.x * c.gaze[1])})`);
+    // Ears drag behind the head and twitch on their own
+    if (t > r.nextTwitch) {
+      r.nextTwitch = t + rand(1.5, 5);
+      (Math.random() < .5 ? r.earL : r.earR).v += rand(140, 260);
+    }
+    r.earL.to = r.tilt.v * .09;
+    r.earR.to = -r.tilt.v * .09;
+    step(r.earL, 260, 17, dt);
+    step(r.earR, 260, 17, dt);
+    place(r.ears[0], `rotate(${n1(clamp(r.earL.x, -16, 16))} 32 -26)`);
+    place(r.ears[1], `rotate(${n1(clamp(r.earR.x, -16, 16))} 32 -26)`);
+    const b = (t - r.nextBlink) / c.blink;
+    if (b > 1) r.nextBlink = t + rand(1.8, 5.5);
+    r.ouch = Math.max(0, r.ouch - dt);
+    place(r.eyes, `scale(1 ${r.ouch ? .14 : (1 - Math.sin(Math.PI * clamp(b)) * .94).toFixed(3)})`);
+    // Rocks on its base after a slap, and the party hat jumps
+    step(r.bump, 170, 9, dt);
+    place(r.hop, `rotate(${n1(r.bump.x)} 0 140)`);
+    step(r.hatY, 210, 13, dt);
+    place(r.hat, `translate(0 ${n1(Math.min(0, r.hatY.x))}) rotate(${n1(r.hatY.x * .5)} 0 -36)`);
+    if (r.breathe) {
+      const y = r.pose === 'loaf' ? 0 : 140;
+      place(r.breathe, `translate(0 ${y}) scale(${(1 + breath * .013).toFixed(4)} ${(1 + breath * .018).toFixed(4)}) translate(0 ${-y})`);
+    }
+    if (r.tongue) place(r.tongue, `rotate(${n1(Math.sin(t * 7) * 7)} 2 30) translate(0 ${n1(Math.sin(t * 3.1) * 2)})`);
+  }
+  if (r.tail && tails[r.pose]) {
+    let [[x, y], from, to, length] = tails[r.pose];
+    let [speed, amp] = c.tail;
+    if (r.pose === 'sit' || r.pose === 'party') x += (c.wide - 1) * 50;
+    // The grumpy one lashes her tail in bursts
+    if (r.k === 'siamesa') amp += .3 * Math.max(0, Math.sin(t * .8 + r.phase)) ** 6;
+    bendTail(r.tail, [x, y], from, to, length, t + r.phase, speed, amp);
+  }
+}
+
+// Side view. A body is a flat list so any two can be blended:
+// hip, shoulder, back height, feet (far hind, far front, near hind, near front), neck and head angle
+function gallopBody(phase, air = 0) {
+  // The spine folds and stretches while the paws travel in loops; `air` is a fully stretched leap
+  const fold = mix(Math.cos(phase), -1, air);
+  const hip = [-46 + fold * 8, -fold * 3], shoulder = [32 - fold * 8, -4 + fold * 3];
+  const feet = [[hip, .5, -1], [shoulder, Math.PI + .5, 1], [hip, 0, -1], [shoulder, Math.PI, 1]].flatMap(([from, shift, side], i) => {
+    const a = phase + shift;
+    const foot = mix([Math.cos(a) * 36 + side * 4, 52 - Math.max(0, -Math.sin(a)) * 22], [side * 46, 22 + (i < 2 ? 9 : 0)], air);
+    return [from[0] + foot[0], foot[1]];
+  });
+  return [...hip, ...shoulder, -8 - fold * 17, ...feet,
+    shoulder[0] + 32, shoulder[1] - 21 + Math.sin(phase - .7) * 3 * (1 - air), Math.sin(phase - .5) * 5 * (1 - air)];
+}
+function standBody(t, { crouch = 0, dip = 0, rear = 0, chew = 0, paw = null }) {
+  const hip = [-42, 2 + crouch * 15 + rear * 6], shoulder = [34 - rear * 4, crouch * 17 + dip * 16 - rear * 34];
+  const munch = Math.sin(t * 17) * chew;
+  return [...hip, ...shoulder, (hip[1] + shoulder[1]) / 2 - 13 - crouch * 7 + Math.sin(t * 5),
+    -30, 50, 46 + rear * 6, 50 - rear * 52, -46, 52, ...(paw || [34, 52]),
+    shoulder[0] + 32 + dip * 6, shoulder[1] - 21 + dip * 36 + crouch * 4 + munch * 3, dip * 22 - rear * 8 + munch * 3];
+}
+function drawBody(r, b, tailTime) {
+  const [hx, hy, sx, sy, my] = b, mx = (hx + sx) / 2;
+  r.spine.setAttribute('d', `M${n1(hx)} ${n1(hy)}Q${n1(mx)} ${n1(my)} ${n1(sx)} ${n1(sy)}`);
+  r.stripes.setAttribute('d', [.22, .45, .68].map(p => {
+    const x = (1 - p) ** 2 * hx + 2 * p * (1 - p) * mx + p * p * sx;
+    const y = (1 - p) ** 2 * hy + 2 * p * (1 - p) * my + p * p * sy;
+    return `M${n1(x)} ${n1(y - 24)}L${n1(x - 2)} ${n1(y - 6)}`;
+  }).join(''));
+  r.legs.forEach((leg, i) => {
+    const [x, y] = i % 2 ? [sx, sy] : [hx, hy], fx = b[5 + i * 2], fy = b[6 + i * 2];
+    leg.setAttribute('d', `M${n1(x)} ${n1(y + 10)}Q${n1(x + (fx - x) * .45 - 9)} ${n1(y + fy * .55)} ${n1(fx)} ${n1(fy)}`);
+  });
+  place(r.neck, `translate(${n1(b[13])} ${n1(b[14])}) rotate(${n1(b[15])}) scale(.82)`);
+  bendTail(r.tail, [hx - 18, hy - 6], 185, 268, 86, tailTime, 1, .22);
+}
+
+// Where she is along a list of jumps: [start, end, from, to, height]. Points are where the paws touch
+function jumping(t, jumps) {
+  let at = jumps[0][2], crouch = 0;
+  for (const [t0, t1, from, to, height] of jumps) {
+    if (t >= t0 && t < t1) {
+      const p = (t - t0) / (t1 - t0), dx = Math.abs(to[0] - from[0]), vy = to[1] - from[1] - 4 * height * (1 - 2 * p);
+      const air = Math.min(1, p / .2, (1 - p) / .25);
+      return { p, air, crouch: 1 - air, angle: Math.atan2(vy, dx) * 180 / Math.PI * .5 * air,
+        x: mix(from[0], to[0], p), y: mix(from[1], to[1], p) - 4 * height * p * (1 - p) };
+    }
+    if (t >= t1) { at = to; crouch = clamp(1 - (t - t1) / .28); }
+    else crouch = Math.max(crouch, clamp(1 - (t0 - t) / .2));
+  }
+  return { p: 0, air: 0, crouch: crouch * crouch * (3 - 2 * crouch), angle: 0, x: at[0], y: at[1] };
+}
+// Wind up and slap once per hit; paw positions are in her own space
+function slapping(t, hits, up, down) {
+  const rest = [34, 52], first = hits[0], end = hits.at(-1);
+  if (t < first - .4 || t > end + .5) return null;
+  return key(t, [[first - .4, rest], [first - .14, up], ...hits.flatMap(h => [[h, down], [h + .07, down], [h + .2, up]]).slice(0, -1), [end + .5, rest]]);
+}
+function drawCrazy(r, { x, y, angle }, flip, size, body, tailTime) {
+  flip = Math.sign(flip || 1) * Math.max(.55, Math.abs(flip)); // never paper-thin while turning
+  place(r.el, `translate(${n1(x)} ${n1(y - 52 * size)}) scale(${(flip * size).toFixed(3)} ${size}) rotate(${n1(angle)})`);
+  drawBody(r, body, tailTime);
+}
+function knock(r, side) {
+  r.bump.v += side * 150;
+  r.tilt.v += side * 160;
+  r.hatY.v -= 330;
+  r.earL.v += 220;
+  r.earR.v += 220;
+  r.ouch = .3;
+}
+// A burst of short lines on each hit
+function pow(el, t, hits, [x, y]) {
+  const p = Math.min(...hits.map(h => t >= h ? (t - h) / .28 : 9));
+  el.style.display = p < 1 ? '' : 'none';
+  if (p >= 1) return;
+  const a = 16 + p * 14, b = 26 + p * 24;
+  el.setAttribute('d', [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+    const c = Math.cos(i * Math.PI / 4 + .3), q = Math.sin(i * Math.PI / 4 + .3);
+    return `M${n1(x + c * a)} ${n1(y + q * a)}L${n1(x + c * b)} ${n1(y + q * b)}`;
+  }).join(''));
+  el.style.opacity = 1 - p * p;
+}
+
+document.querySelectorAll('[data-cat]').forEach(addCat);
+const rigIn = (screen, kind, pose) => rigs.find(r => r.k === kind && r.pose === pose && r.el.closest(screen));
+const arm = (el, from, to, sag = 10) => el.setAttribute('d', `M${n1(from[0])} ${n1(from[1])}Q${n1((from[0] + to[0]) / 2 + sag)} ${n1((from[1] + to[1]) / 2 - sag)} ${n1(to[0])} ${n1(to[1])}`);
+// Converts a point in a drawing to screen pixels, so other cats can look at it
+const toScreen = (svg, x, y) => new DOMPoint(x, y).matrixTransform(svg.getScreenCTM());
+
+// What each cat is up to on each screen
+const thief = rigIn('.paint', 'gris', 'sit');
+thief.tail.remove(); // it would poke out from behind the table
+thief.tail = null;
+const guard = rigIn('.sushi', 'siamesa', 'peek');
+const peeker = rigIn('.reverse', 'naranja', 'head');
+const raider = rigIn('.paint', 'naranja', 'run');
+const jumper = rigIn('.midnight', 'naranja', 'run');
+const grey = rigIn('.midnight', 'gris', 'party');
+const siamese = rigIn('.midnight', 'siamesa', 'party');
+const eaten = (id, [x, y], left) => place($(id), `translate(${x} ${y}) scale(${left.toFixed(2)}) translate(${-x} ${-y})`);
+const gamer = rigIn('.game', 'naranja', 'sit');
+const pad = spring(), cherry = spring(), straw = spring();
+let taps = 0;
+const acts = [
+  // He steals cheese; she raids the table, eats, and slaps him just as he chews
+  { rig: thief, run(time, dt) {
+    const t = time % 13, before = t - dt, size = .78;
+    const olive = [493, 470], salami = [378, 490], him = [222, 464], floor = [640, 540];
+    const hits = [6.1, 6.42, 6.74], face = [124, 354];
+
+    // She comes from the edge of the screen, wherever that is
+    const view = thief.svg.getScreenCTM();
+    const edge = Math.max(760, (innerWidth - view.e) / view.a + 120), run = Math.min(1.1, (edge - floor[0]) / 620);
+    const jumps = [[1.35, 1.9, floor, olive, 85], [3.3, 3.75, olive, salami, 62], [5.1, 5.55, salami, him, 75],
+      [7.9, 8.35, him, [345, 482], 70], [8.6, 9.05, [345, 482], [480, 470], 62], [9.3, 9.85, [480, 470], floor, 70]];
+    const s = jumping(t, jumps);
+    const out = t > 9.85, away = out ? (t - 9.85) / run : (1.35 - t) / run;
+    const onFloor = t < 1.35 || out;
+    raider.el.style.display = away > 1 ? 'none' : '';
+    if (onFloor) s.x = mix(floor[0], edge, away);
+    const dip = key(t, [[2, 0], [2.3, 1], [2.55, 1], [2.8, 0], [3.85, 0], [4.15, 1], [4.4, 1], [4.65, 0]]);
+    const chew = t > 2.4 && t < 3.15 || t > 4.25 && t < 4.95 ? 1 : 0;
+    const rear = key(t, [[5.6, 0], [5.9, 1], [7, 1], [7.4, 0]]);
+    const paw = slapping(t, hits, [84, -126], [(him[0] - face[0]) / size, (face[1] - him[1]) / size + 52]);
+    const ground = onFloor || t < 1.6 || t > 9.6 ? gallopBody(s.x / 24) : standBody(t, { crouch: s.crouch, dip, chew, rear, paw });
+    const flip = key(t, [[7.68, -1], [7.86, 1]]);
+    drawCrazy(raider, s, flip, size, mix(ground, gallopBody(0, 1), s.air), t * 7);
+    eaten('olive', [443, 460], key(t, [[2.3, 1], [2.45, 0], [12, 0], [12.5, 1]]));
+    eaten('salami', [328, 481], key(t, [[4.15, 1], [4.3, 0], [12, 0], [12.5, 1]]));
+
+    // His arm rocks with his body
+    const rest = [106, 420], push = thief.bump.x * 1.5;
+    const hand = key(t, [[0, rest], [2.6, rest], [2.95, [98, 412]], [3.55, [170, 446]], [3.85, [164, 443]], [4.6, [88, 385]], [6.3, [90, 388]], [7, rest]]);
+    arm($('steal-arm'), [86 + push, 408], [hand[0] + push, hand[1]], 7);
+    // The first slap sends the cheese flying
+    const fly = clamp((t - hits[0]) / .75);
+    place($('crumb'), `translate(${n1(hand[0] + push - fly * 95)} ${n1(hand[1] - 330 * fly * (1 - fly) + fly * 130)}) rotate(${n1(-fly * 400)}) scale(${t > 3.7 && fly < 1 ? n1(Math.min(1, (1 - fly) * 5)) : 0})`);
+    thief.nod = t > 4.7 && t < 6.05 ? Math.sin(t * 13) * 1.7 : 0;
+    thief.look = away > 1 ? null : t > 2.7 && t < 4.4 ? toScreen(thief.svg, ...hand) : toScreen(thief.svg, s.x, s.y - 60);
+    hits.forEach(h => { if (before < h && t >= h) knock(thief, -1); });
+    pow($('paint-pow'), t, hits, face);
+  } },
+  // Pokes the salmon while glaring
+  { rig: guard, run(t) {
+    const T = t % 6, rest = [217, 38], hit = [226, 100], up = [220, 66];
+    arm($('poke-arm'), [215, 26], key(T, [[0, rest], [1.6, rest], [2.1, up], [2.35, hit], [2.65, up], [2.9, hit], [3.2, up], [3.45, hit], [4, hit], [4.7, rest]]), 3);
+    const push = key(T, [[2.25, 0], [2.4, 5], [2.8, 5], [2.95, 11], [3.35, 11], [3.5, 19], [4.6, 19], [5.6, 0]]);
+    place($('salmon'), `translate(${n1(push)} ${n1(push * .12)}) rotate(${n1(push * .13)} 210 125)`);
+    guard.look = T > 1.8 && T < 3.5 ? toScreen(guard.svg, 215, 125) : null;
+  } },
+  // Pops up, spots the cherry, sneaks along behind the cassette, steals it and then pesters the straw
+  { rig: peeker, run(time, dt) {
+    const t = time % 9.6, before = t - dt;
+    const x = key(t, [[1.2, 345], [1.95, 188], [5.3, 188], [6.2, 440], [8.9, 440], [9.3, 345]]);
+    const y = key(t, [[0, 125], [.08, 125], [.42, -10], [.58, 0], [1.1, 0], [1.35, 58], [1.85, 58], [2.1, -7], [2.25, 0], [5.15, 0], [5.4, 58], [6.1, 58], [6.35, -7], [6.5, 0], [8.4, 0], [8.55, -6], [8.8, 125]]);
+    const edge = 75.8 - (x - 285) * .105; // top of the tilted cassette
+    const lean = key(t, [[2.3, 0], [2.6, -15], [3.85, -15], [4.3, 0], [6.6, 0], [6.9, 13], [7.8, 13], [8.2, 0]]);
+    place($('peeker'), `translate(${n1(x)} ${n1(edge - 30 + y)}) rotate(${n1(lean)} 0 40)`);
+    place($('peeker-paws'), `translate(${n1(x)} ${n1(edge + 4)}) rotate(-6) scale(1 ${clamp((34 - y) / 34).toFixed(2)}) translate(0 -40)`);
+
+    // Two pokes to loosen it, then the grab
+    const left = t > 2.35 && t < 5.05, right = t > 6.6 && t < 8.3;
+    const side = right ? 27 : -27, root = [x + side, edge + 4 - side * .1], rest = [root[0], root[1] + 2];
+    const hand = right
+      ? key(t, [[6.6, rest], [6.85, [528, 112]], [7, [546, 172]], [7.18, [528, 118]], [7.32, [546, 172]], [7.5, [528, 118]], [7.64, [546, 172]], [7.8, [546, 172]], [8.25, rest]])
+      : key(t, [[2.35, rest], [2.6, [144, 168]], [2.75, [142, 203]], [2.95, [144, 172]], [3.1, [142, 203]], [3.3, [146, 166]], [3.5, [143, 206]], [3.65, [143, 206]], [4.2, [168, 108]], [4.6, [168, 108]], [5, rest]]);
+    $('sneak-arm').style.display = left || right ? '' : 'none';
+    arm($('sneak-arm'), root, hand, right ? 12 : -8);
+    $('paw-left').style.display = left ? 'none' : '';
+    $('paw-right').style.display = right ? 'none' : '';
+    if ([2.75, 3.1].some(h => before < h && t >= h)) cherry.v -= 170;
+    if ([7, 7.32, 7.64].some(h => before < h && t >= h)) straw.v += 120;
+    step(cherry, 230, 9, dt);
+    step(straw, 200, 7, dt);
+    const [cx, cy] = key(t, [[3.65, [135, 219]], [4.2, [180, 88]], [8.9, [180, 88]], [8.95, [135, 219]]]);
+    const size = key(t, [[4.35, 1], [4.55, .55], [4.65, .55], [4.8, 0], [8.95, 0], [9.2, 1.2], [9.35, 1]]);
+    place($('cherry'), `translate(${n1(cx)} ${n1(cy)}) rotate(${n1(cherry.x)} 0 13) scale(${size.toFixed(2)}) translate(-135 -219)`);
+    place($('straw'), `rotate(${n1(straw.x)} 520 270)`);
+    peeker.nod = t > 4.4 && t < 5.15 ? Math.sin(t * 17) * 2.4 : 0;
+    peeker.look = t > .5 && t < 4.2 ? toScreen(peeker.svg, 135, 219) : t > 6.4 && t < 8.2 ? toScreen(peeker.svg, 550, 180) : null;
+  } },
+  // Leaps from behind him onto the letter, slaps both of them and leaps away
+  { rig: jumper, run(time, dt) {
+    const t = time % 9, before = t - dt, size = .78;
+    const right = [372, 434], left = [226, 440], onHer = [470, 452], onHim = [122, 452];
+    const hers = [2.75, 3.07], his = [4.5, 4.82, 5.14];
+    const jumps = [[.9, 1.95, [105, 580], right, 215], [3.6, 4.05, right, left, 60], [5.95, 7.1, left, [495, 580], 225]];
+    const s = jumping(t, jumps);
+    const on = t > .9 && t < 7.1;
+    jumper.el.style.display = on ? '' : 'none';
+    jumper.el.style.opacity = clamp(Math.min(t - .9, 7.1 - t) * 10);
+    // Behind them while she jumps, in front of them while she slaps
+    const front = t > 1.6 && t < 6.5;
+    if (front !== jumper.front) {
+      jumper.front = front;
+      jumper.el.parentNode.insertBefore(jumper.el, front ? siamese.el.nextSibling : grey.el);
+    }
+    const flip = key(t, [[3.72, 1], [3.9, -1], [5.72, -1], [5.9, 1]]);
+    const reach = (from, to) => [Math.abs(to[0] - from[0]) / size, (to[1] - from[1]) / size + 52];
+    const paw = slapping(t, hers, [104, -50], reach(right, onHer)) || slapping(t, his, [104, -50], reach(left, onHim));
+    const rear = key(t, [[2.15, 0], [2.5, .4], [3.2, .4], [3.5, 0], [4.05, 0], [4.3, .4], [5.3, .4], [5.6, 0]]);
+    drawCrazy(jumper, s, flip, size, mix(standBody(t, { crouch: s.crouch, rear, paw }), gallopBody(0, 1), s.air), t * 7);
+    hers.forEach(h => { if (before < h && t >= h) knock(siamese, 1); });
+    his.forEach(h => { if (before < h && t >= h) knock(grey, -1); });
+    grey.look = siamese.look = on ? toScreen(jumper.svg, s.x, s.y - 40) : null;
+    pow($('toast-pow'), t, t < 4 ? hers : his, t < 4 ? onHer : onHim);
+  } },
+  // Swats the blue controller, which wobbles
+  { rig: gamer, run(t, dt) {
+    const T = t % 5.2, rest = [330, 592], up = [366, 488], hit = [388, 514];
+    arm($('swat-arm'), [322, 604], key(T, [[0, rest], [1.2, rest], [1.6, up], [1.75, hit], [2, up], [2.15, hit], [2.4, up], [2.55, hit], [2.9, hit], [3.5, rest]]), -12);
+    const now = [1.72, 2.12, 2.52].filter(at => T > at).length;
+    if (now > taps) pad.v += 95;
+    taps = now;
+    step(pad, 190, 9, dt);
+    place($('blue-pad'), `rotate(${n1(pad.x)} 432 500)`);
+    gamer.look = T > 1 && T < 3.2 ? toScreen(gamer.svg, 400, 520) : null;
+  } },
+];
+
+// Only the drawings on screen are animated
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  rigs.forEach(r => { if (r.svg === e.target) r.visible = e.isIntersecting; });
+}));
+new Set(rigs.map(r => r.svg)).forEach(svg => seen.observe(svg));
+rigs.forEach(r => { if (r.pose !== 'run') moveCat(r, 0, 0); });
+// Resting places, which is all there is with reduced motion
+drawCrazy(raider, { x: 490, y: 470, angle: 0 }, -1, .78, standBody(0, {}), 0);
+drawCrazy(jumper, { x: 300, y: 436, angle: 0 }, 1, .78, standBody(0, {}), 0);
+let last = 0;
+function frame(ms) {
+  const t = ms / 1000, dt = Math.min(t - last, .033);
+  last = t;
+  acts.forEach(a => {
+    a.clock = a.rig.visible ? (a.clock || 0) + dt : 0;
+    if (a.clock) a.run(a.clock, dt);
+  });
+  rigs.forEach(r => { if (r.visible && r.pose !== 'run') moveCat(r, t, dt); });
+  requestAnimationFrame(frame);
+}
+if (!calm) requestAnimationFrame(frame);
 
 // The trio reacts to the answer
 function react(mood) {
